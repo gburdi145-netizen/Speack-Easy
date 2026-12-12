@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+    --skin-bg: radial-gradient(circle at 18% 12%, #c9e2ce 0%, #b1d2b8 54%, #9bc2a4 100%);
+    --skin-header-bg: rgba(247, 252, 248, 0.94);
+    --skin-card-bg: linear-gradient(165deg, #f3faf4 0%, #ffffff 100%);
+    --skin-card-border: #87b590;
+    --skin-card-bevel: rgba(111, 159, 121, 0.48);
+    --skin-engrave-dark: rgba(44, 86, 54, 0.24);
+    --skin-engrave-light: rgba(255, 255, 255, 0.95);
+    --skin-engrave-rim: rgba(255, 255, 255, 0.85);
+    --skin-field-bg: linear-gradient(165deg, #e7f3e9 0%, #f8fcf9 100%);
+    --skin-field-border: #96bf9e;
+    --skin-dock-bg: linear-gradient(165deg, rgba(240, 250, 242, 0.97) 0%, rgba(255, 255, 255, 0.98) 100%);
+    --skin-surface-muted: #d5e9d9;
+    --skin-text: #132119;
+    --skin-text-secondary: #3d5547;
+    --skin-accent-a: #1e5ab6;
+    --skin-accent-b: #167a6e;
+    --skin-accent-c: #c43767;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background: var(--skin-bg);
+    color: var(--skin-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .skin-shell {
+    background: var(--skin-bg);
+    color: var(--skin-text);
+  }
+
+  .skin-header {
+    background: var(--skin-header-bg);
+    border-color: var(--skin-card-border);
+    box-shadow:
+      inset 0 -2px 5px var(--skin-engrave-dark),
+      0 8px 24px -12px rgba(10, 18, 14, 0.24);
+  }
+
+  .skin-nav-tray {
+    background: var(--skin-surface-muted);
+    border-color: var(--skin-field-border);
+    box-shadow:
+      inset 2px 3px 6px var(--skin-engrave-dark),
+      inset -2px -2px 5px var(--skin-engrave-light);
+  }
+
+  /* 3D Engraved / Debossed Carved Containers */
+  .chabby-card {
+    background: var(--skin-card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 2px solid var(--skin-card-border);
+    border-radius: 28px;
+    color: var(--skin-text);
+    box-shadow:
+      inset 5px 6px 14px var(--skin-engrave-dark),
+      inset -4px -5px 12px var(--skin-engrave-light),
+      inset 0 1px 0 rgba(0, 0, 0, 0.08),
+      0 2px 0 var(--skin-engrave-rim),
+      0 14px 30px -16px rgba(10, 18, 14, 0.34);
+  }
+
+  .chabby-field {
+    background: var(--skin-field-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 2px solid var(--skin-field-border);
+    border-radius: 20px;
+    color: var(--skin-text);
+    box-shadow:
+      inset 3px 4px 9px var(--skin-engrave-dark),
+      inset -3px -3px 8px var(--skin-engrave-light),
+      0 1px 0 var(--skin-engrave-rim),
+      0 6px 14px -10px rgba(10, 18, 14, 0.22);
+  }
+
+  .chabby-dock {
+    background: var(--skin-dock-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 2px solid var(--skin-card-border);
+    border-radius: 28px;
+    color: var(--skin-text);
+    box-shadow:
+      inset 5px 6px 14px var(--skin-engrave-dark),
+      inset -4px -5px 12px var(--skin-engrave-light),
+      0 2px 0 var(--skin-engrave-rim),
+      0 16px 36px -14px rgba(10, 18, 14, 0.36);
+  }
+
+  [data-skin-dark="true"] .chabby-card,
+  [data-skin-dark="true"] .chabby-field,
+  [data-skin-dark="true"] .chabby-dock {
+    box-shadow:
+      inset 5px 6px 14px var(--skin-engrave-dark),
+      inset -3px -4px 10px var(--skin-engrave-light),
+      0 1px 0 var(--skin-engrave-rim),
+      0 18px 36px -14px rgba(0, 0, 0, 0.65);
+  }
+
+  [data-skin-dark="true"] h1,
+  [data-skin-dark="true"] h2,
+  [data-skin-dark="true"] h3,
+  [data-skin-dark="true"] .text-\[\#18221D\] {
+    color: #f4faf6 !important;
+  }
+
+  [data-skin-dark="true"] .text-\[\#4B5E53\],
+  [data-skin-dark="true"] .text-\[\#5A6E63\],
+  [data-skin-dark="true"] .text-\[\#7A8F82\] {
+    color: #c4d6cc !important;
+  }
+
+  [data-skin-dark="true"] .bg-white,
+  [data-skin-dark="true"] .bg-\[\#FAFDFB\],
+  [data-skin-dark="true"] .bg-\[\#F3F8F4\],
+  [data-skin-dark="true"] .bg-\[\#F4F9F5\],
+  [data-skin-dark="true"] .bg-\[\#F6FAF7\],
+  [data-skin-dark="true"] .bg-\[\#EEF5EF\] {
+    background-color: #202d38 !important;
+    color: #f4faf6 !important;
+  }
+
+  [data-skin-dark="true"] .bg-\[\#E5F0E7\],
+  [data-skin-dark="true"] .bg-\[\#DCEADEE0\] {
+    background-color: #293844 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Wayfare",
+  "description": "Live two-way travel interpreter with real-time speech-to-speech translation and side-by-side live captions.",
+  "requestFramePermissions": ["microphone", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
